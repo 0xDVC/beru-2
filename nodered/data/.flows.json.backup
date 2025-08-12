@@ -1,0 +1,281 @@
+[
+    {
+        "id": "675c1313e860fa9a",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3b677dafeb3f2f01",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a212656632f99d7e",
+        "type": "ui_tab",
+        "name": "Digital Twin Control",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "2828cf9ee62e9e09",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "63a2ee8b09107b20",
+        "type": "ui_group",
+        "name": "Motor Controls",
+        "tab": "a212656632f99d7e",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "f1fd1652331b6e6b",
+        "type": "inject",
+        "z": "675c1313e860fa9a",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "b6c9e323cab7dd75"
+            ]
+        ]
+    },
+    {
+        "id": "b6c9e323cab7dd75",
+        "type": "function",
+        "z": "675c1313e860fa9a",
+        "name": "generate synthetic data",
+        "func": "const stats = {\n    HM: {\n        accel1: { mean: 3.89, std: 8.80 },\n        accel2: { mean: 7.44, std: 10.20 },\n        accel3: { mean: 0.15, std: 10.20 },\n        mic: { mean: 0.03, std: 0.09 },\n        temp: { mean: 26.86, std: 0.12 }\n    },\n    RF: {\n        accel1: { mean: 1.50, std: 36.07 },\n        accel2: { mean: 7.44, std: 10.44 },\n        accel3: { mean: -0.17, std: 10.44 },\n        mic: { mean: 0.02, std: 0.35 },\n        temp: { mean: 26.89, std: 0.12 }\n    },\n    BF: {\n        accel1: { mean: -0.52, std: 55.41 },\n        accel2: { mean: 7.44, std: 13.35 },\n        accel3: { mean: 0.89, std: 13.35 },\n        mic: { mean: -0.00, std: 0.24 },\n        temp: { mean: 27.87, std: 0.16 }\n    },\n    SF: {\n        accel1: { mean: 1.32, std: 28.13 },\n        accel2: { mean: 7.44, std: 11.34 },\n        accel3: { mean: -0.30, std: 11.34 },\n        mic: { mean: 0.00, std: 0.30 },\n        temp: { mean: 26.72, std: 0.12 }\n    }\n};\n\n// Helper: Gaussian noise\nfunction randn_bm(mean, std) {\n    let u = 0, v = 0;\n    while (u === 0) u = Math.random();\n    while (v === 0) v = Math.random();\n    let num = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);\n    return num * std + mean;\n}\n\n// Default to healthy\nlet condition = \"HM\";\nif (msg.condition_override) {\n    condition = msg.condition_override; // Allow dashboard to set condition\n}\n\nlet s = stats[condition];\n\nlet accel1 = randn_bm(s.accel1.mean, s.accel1.std);\nlet accel2 = randn_bm(s.accel2.mean, s.accel2.std);\nlet accel3 = randn_bm(s.accel3.mean, s.accel3.std);\nlet mic = randn_bm(s.mic.mean, s.mic.std);\nlet temp = randn_bm(s.temp.mean, s.temp.std);\n\n// Override with slider values if present\nif (msg.accel1 !== undefined) accel1 = msg.accel1;\nif (msg.accel2 !== undefined) accel2 = msg.accel2;\nif (msg.accel3 !== undefined) accel3 = msg.accel3;\nif (msg.mic !== undefined) mic = msg.mic;\nif (msg.temp !== undefined) temp = msg.temp;\n\nmsg.payload = {\n    \"Accelerometer 1 (m/s^2)\": accel1,\n    \"Accelerometer 2 (m/s^2)\": accel2,\n    \"Accelerometer 3 (m/s^2)\": accel3,\n    \"Microphone (V)\": mic,\n    \"Temperature (Celsius)\": temp,\n    \"Condition\": condition\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 160,
+        "wires": [
+            [
+                "00cca8711b61f61c"
+            ]
+        ]
+    },
+    {
+        "id": "00cca8711b61f61c",
+        "type": "mqtt out",
+        "z": "675c1313e860fa9a",
+        "name": "",
+        "topic": "motor/telemetry",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3b677dafeb3f2f01",
+        "x": 760,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "2f4499385d44160b",
+        "type": "mqtt in",
+        "z": "675c1313e860fa9a",
+        "name": "",
+        "topic": "motor/telemetry",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "3b677dafeb3f2f01",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 760,
+        "y": 200,
+        "wires": [
+            [
+                "197637afd7385820"
+            ]
+        ]
+    },
+    {
+        "id": "432a5db37321a2bc",
+        "type": "mqtt in",
+        "z": "675c1313e860fa9a",
+        "name": "",
+        "topic": "motor/fault_predictions",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "3b677dafeb3f2f01",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 760,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "197637afd7385820",
+        "type": "debug",
+        "z": "675c1313e860fa9a",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 200,
+        "wires": []
+    }
+]
